@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Slot zero denotes parts of size one and the last slot denotes parts of size n. Multiplicity zero denotes an absent part.",
+      "clause": "partition-vectors",
+      "conclusion": "The weighted sum equality makes x a partition of n. The equal-total conditions for the summands place them in the same partition set.",
+      "definitions": "Shlyk counts parts of sizes 1 through n. At slot s, the size is s.val + 1 and x s is its natural multiplicity.",
+      "dependencies": "Mathlib supplies finite sums and finite index types. The target explicitly states the weighted-total condition for the center and the representing partitions.",
+      "hypotheses": "The paper starts with a positive integer total. A natural threshold N and the strict condition N < n ensure this domain for every required witness.",
+      "nonvacuity": "For any positive n, taking n parts of size one satisfies the weighted sum. The index requirements add a substantive constraint to this domain.",
+      "quantifiers": "For each chosen total n the witness x provides a multiplicity at every slot of Fin n. The representing partitions use the same slots.",
+      "scope_and_credit": "Shlyk identifies partitions with multiplicity vectors in §1.1, printed page 1. The target uses these generating points of the partition polytope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index k = 2 is included. For each chosen N, n = N + 1 is the first required total and is positive.",
+      "clause": "eventual-occurrence",
+      "conclusion": "For each required n, the partition witness and the attainment and minimality clauses give an element of Shlyk’s class C_k(n).",
+      "definitions": "The index k is the convexity index of the nonvertex partition. N represents the threshold n₀(k) in the first sentence of the earlier conjecture.",
+      "dependencies": "The outer binders of wishpool_target_prop use the partition and representation conditions and the minimality inequality conjoined below them.",
+      "hypotheses": "The paper’s range ξ ≥ 2 is the hypothesis 2 ≤ k. The strict comparison N < n is imposed before giving a witness at total n.",
+      "nonvacuity": "For any natural N there are infinitely many totals above N. The target requires a separate partition witness at every one of those totals.",
+      "quantifiers": "Every index k has its own existential threshold N. For every total n above that threshold there must be a partition x, which may depend on n.",
+      "scope_and_credit": "Shlyk restates the first sentence of the earlier Conjecture 1 in §§1.2 and 3.1. Its second sentence concerns fixed-total class sizes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 2 there are two distinct terms of positive weight. In arbitrary convex combinations zero weights can be discarded and repeated terms merged.",
+      "clause": "convex-representation",
+      "conclusion": "The coordinate equations express x as a convex combination of the k distinct other partitions. The existence of such a combination makes x a nonvertex.",
+      "definitions": "Injectivity gives distinct terms and y j ≠ x makes them other partitions. Summing real weights and comparing coordinates implements equation (12).",
+      "dependencies": "The formula uses natural-to-real coercions and sums over a finite family. Equality of the real vectors is expressed at each coordinate.",
+      "hypotheses": "Every term has weighted multiplicity total n. Each coefficient is a positive real number and the sum of the coefficients is one.",
+      "nonvacuity": "The existential clause demands the actual partition family and weights. The normalization and the separation from x exclude a trivial self-representation.",
+      "quantifiers": "The attaining family and weights are indexed by Fin k. The hypotheses hold for each index j, and the identity holds for every coordinate s.",
+      "scope_and_credit": "Section 1.2 gives the other-partition requirement. Section 3.1, equation (12), gives the distinct partitions, positive weights and normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum of weights over an empty family is zero. A one-term family of weight one would force its only term to equal x coordinatewise.",
+      "clause": "exact-index",
+      "conclusion": "Attainment gives a minimum at most k. The bound holding for every admissible family gives a minimum at least k, so it equals k.",
+      "definitions": "The number of terms is the minimum over all such representations. The target gives attainment at k and the lower bound k ≤ r for every admissible r.",
+      "dependencies": "The same real-weight and partition predicates apply to both clauses. Every other partition of n is eligible, including nonvertices.",
+      "hypotheses": "A competitor is a distinct family of other partitions of n with positive weights of sum one and the same coordinate equality as the attaining family.",
+      "nonvacuity": "The attaining family also satisfies all antecedents of the competing-family implication at r = k. There is at least one eligible competitor.",
+      "quantifiers": "For the same x the target checks every natural size r, every family indexed by Fin r, and every real weight function on that family.",
+      "scope_and_credit": "Shlyk defines this minimum in §1.2 and after equation (12). Section 3.2 reports computations for selected totals. The fixed TrureTuring theorem covers the entire eventual claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fa17dae10c35f239c5ed74575e9234cd70c68e4b4c7a8465077286ff5d388ff6",
+  "repository": "lean4human/L4H-20261209-133422-0BCD-ShlykConvexityIndexEventualExistence",
+  "reviewer_operation": "site-review-EyMaffFwOCWPAq8oJYUz31bYwNTpRWeXqhm_v6a2148",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and assumptions cover the eventual-existence conjecture from §§1.2 and 3.1. Section 1.1 fixes the multiplicity-vector setup, and §3.1 equation (12) with its following sentence gives the representation and minimum. The earlier conjecture supplies the strict threshold. Every admissible index and every total above its threshold require a partition with the exact index, expressed by attainment and universal minimality. The class-size comparison and the least-total question have independent coordinates.",
+  "source_digest": "704bb91a849743d108b36310f80de44bef6e1dc23c3287f4d89b1418e14203c6",
+  "target_id": "proposition"
+}
