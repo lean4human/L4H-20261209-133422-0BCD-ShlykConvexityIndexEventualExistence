@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer \\(n\\), write a partition of \\(n\\) as a multiplicity vector \\(x=(x_1,\\ldots,x_n)\\in\\mathbb{Z}_{\\ge 0}^{\\,n}\\) satisfying \\(\\sum_{s=1}^n s x_s=n\\). The partition polytope is the convex hull of these vectors.",
+      "id": "partition-vectors",
+      "lean_fragment": "∃ x : Fin n → ℕ,\n        (∑ s, (s.val + 1) * x s) = n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer \\(k\\ge 2\\) there is a nonnegative integer \\(N\\) such that, for every integer \\(n>N\\), some partition of \\(n\\) has convexity index exactly \\(k\\).",
+      "id": "eventual-occurrence",
+      "lean_fragment": "∀ k : ℕ, 2 ≤ k → ∃ N : ℕ, ∀ n : ℕ, N < n →\n      ∃ x : Fin n → ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In a representation with \\(r\\) terms, \\(y^{(1)},\\ldots,y^{(r)}\\) are pairwise distinct partitions of \\(n\\), each different from \\(x\\). The real coefficients satisfy \\(\\lambda_j>0\\) and \\(\\sum_{j=1}^r\\lambda_j=1\\), with \\(x_s=\\sum_{j=1}^r\\lambda_j y^{(j)}_s\\) for every \\(1\\le s\\le n\\).",
+      "id": "convex-representation",
+      "lean_fragment": "(∃ (y : Fin k → Fin n → ℕ) (weights : Fin k → ℝ),\n          Function.Injective y ∧ (∀ j, y j ≠ x) ∧\n          (∀ j, (∑ s, (s.val + 1) * y j s) = n) ∧\n          (∀ j, 0 < weights j) ∧ (∑ j, weights j) = 1 ∧\n          (∀ s, (x s : ℝ) = ∑ j, weights j * (y j s : ℝ))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Exact index \\(k\\) means that such a representation exists with \\(r=k\\) and every such representation has \\(r\\ge k\\).",
+      "id": "exact-index",
+      "lean_fragment": "(∃ (y : Fin k → Fin n → ℕ) (weights : Fin k → ℝ),\n          Function.Injective y ∧ (∀ j, y j ≠ x) ∧\n          (∀ j, (∑ s, (s.val + 1) * y j s) = n) ∧\n          (∀ j, 0 < weights j) ∧ (∑ j, weights j) = 1 ∧\n          (∀ s, (x s : ℝ) = ∑ j, weights j * (y j s : ℝ))) ∧\n        ∀ (r : ℕ) (y : Fin r → Fin n → ℕ) (weights : Fin r → ℝ),\n          Function.Injective y → (∀ j, y j ≠ x) →\n          (∀ j, (∑ s, (s.val + 1) * y j s) = n) →\n          (∀ j, 0 < weights j) → (∑ j, weights j) = 1 →\n          (∀ s, (x s : ℝ) = ∑ j, weights j * (y j s : ℝ)) → k ≤ r",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-76ab724c2a8f94462fab71de01aef2e10d114a6c",
+  "reading": {
+    "en": {
+      "contribution": "For each index at least two, the target requires a threshold above which every total has a partition admitting a convex representation of that length and having no shorter admissible representation.",
+      "credit": "Vladimir A. Shlyk proposed the assertion in the first sentence of his earlier Conjecture 1 and restated it in the 2026 preprint. His computations found index-five examples at selected totals. The pinned TrureTuring declaration proves the full eventual assertion.",
+      "motivation": "The convexity index measures the fewest other partitions needed in a convex representation. Eventual occurrence implies that any prescribed finite family of indices appears together at every sufficiently large total.",
+      "statement": "For a positive integer \\(n\\), write a partition of \\(n\\) as a multiplicity vector \\(x=(x_1,\\ldots,x_n)\\in\\mathbb{Z}_{\\ge 0}^{\\,n}\\) satisfying \\(\\sum_{s=1}^n s x_s=n\\). The partition polytope is the convex hull of these vectors. The convexity index of a nonvertex partition \\(x\\) is the minimum number of other partitions of \\(n\\) whose convex combination equals \\(x\\).\n\nProve that for every integer \\(k\\ge 2\\) there is a nonnegative integer \\(N\\) such that, for every integer \\(n>N\\), some partition of \\(n\\) has convexity index exactly \\(k\\).",
+      "title": "Shlyk’s conjecture on the eventual occurrence of every convexity index of integer partitions"
+    },
+    "zh": {
+      "contribution": "目标要求每个至少为二的指标都有一个阈值，阈值以上的每个总数都有相应划分。该划分有指定长度的凸表示，且任何合格表示的长度都至少为这个指标。",
+      "credit": "Vladimir A. Shlyk 在较早预印本的猜想 1 第一句提出命题，并在 2026 年预印本中重述。Shlyk 报告了若干总数的指标五实例。固定版本的 TrureTuring 声明证明完整命题。",
+      "motivation": "凸性指标衡量用同一总数的其他划分构成凸组合时所需的最少项数。若每个指标最终都出现，任意有限组指标都会在每个充分大的总数同时出现。",
+      "statement": "设 \\(n\\) 为正整数。将 \\(n\\) 的一个划分写成重数向量 \\(x=(x_1,\\ldots,x_n)\\in\\mathbb{Z}_{\\ge 0}^{\\,n}\\)，满足 \\(\\sum_{s=1}^n s x_s=n\\)。划分多面体是这些向量的凸包。对于一个非顶点划分 \\(x\\)，它的凸性指标是在所有将它表示成 \\(n\\) 的其他划分的凸组合的方式中，所用划分个数的最小值。\n\n证明对每个整数 \\(k\\ge 2\\)，都存在非负整数 \\(N\\)，使得对每个整数 \\(n>N\\)，\\(n\\) 都有一个凸性指标恰为 \\(k\\) 的划分。",
+      "title": "Shlyk 关于整数划分的每个凸性指标最终均出现的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-133422-0BCD-ShlykConvexityIndexEventualExistence",
+  "review_scope": {
+    "boundary_cases": "The index range includes two, and the totals begin at N + 1. An empty family has weight sum zero and a one-term normalized family cannot represent x by another partition.",
+    "correspondence": {
+      "conclusion": "For every required total, a partition admits a convex representation using k distinct other partitions, and every eligible representation of that partition uses at least k terms.",
+      "correspondence": "The slot s of Fin n has size s.val + 1, with natural multiplicities. An attaining family indexed by Fin k and the comparison with all families indexed by Fin r encode the minimum exactly.",
+      "definitions": "The multiplicity vector has nonnegative integer coordinates for part sizes 1 through n and weighted total n. The convexity index minimizes the number of other partitions in a convex representation.",
+      "hypotheses": "For every index k ≥ 2 there is a natural threshold N. At each natural total n > N all terms must be partitions of n and the weights must be positive reals of sum one.",
+      "reviewer": "site-review-EyMaffFwOCWPAq8oJYUz31bYwNTpRWeXqhm_v6a2148",
+      "scope": "The target covers the first sentence of the earlier Conjecture 1. The second sentence asks about fixed-total class sizes. Section 4 separately asks for the least total realizing an index.",
+      "source_statement": "Shlyk conjectures in arXiv:2611.24835v1 §§1.2 and 3.1 that for any index at least two the class is nonempty at sufficiently large totals. The recorded first sentence of his earlier Conjecture 1 gives the strict threshold n > n₀(ξ)."
+    },
+    "dependencies": "The frozen target imports Mathlib and states the partition and convex representation conditions explicitly. The pinned TrureTuring declaration is a dependency of Solution.lean.",
+    "domains": "Indices, totals, thresholds, multiplicities and competing cardinalities are natural numbers. Each required total is positive. Convex coefficients and coordinate equations are real.",
+    "nonvacuity": "Every threshold leaves infinitely many totals to cover. Each total requires a partition witness and explicit positive normalized weights on k other partitions, with a lower bound for every admissible representation of the witness.",
+    "preparer": "site-publication-76ab724c2a8f94462fab71de01aef2e10d114a6c",
+    "reviewer": "site-review-EyMaffFwOCWPAq8oJYUz31bYwNTpRWeXqhm_v6a2148",
+    "source_sha256": "704bb91a849743d108b36310f80de44bef6e1dc23c3287f4d89b1418e14203c6",
+    "target_digest": "36ca8a23b671aafa3e4148fb7ba7b260f862aafb7dbafc27d890b61508786e24"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vladimir A. Shlyk"
+    ],
+    "locator": "arXiv:2611.24835v1, §1.2 (printed p. 2) and §3.1 (printed pp. 8–9, with equation (12) defining the representations). The assertion is the first sentence of Conjecture 1 in arXiv:1805.07989v2, §2 (PDF p. 4).",
+    "path": "README.md",
+    "prior_credit": "Shlyk reports 38 partitions of convexity index five at particular totals in §3.2 of the 2026 preprint. The TrureTuring contributors prove the full eventual existence statement in D5.S3.Combinatorics.Partitions.ShlykConvexityIndex.shlyk_eventual_convexity_index.",
+    "revision": "76ab724c2a8f94462fab71de01aef2e10d114a6c",
+    "sha256": "704bb91a849743d108b36310f80de44bef6e1dc23c3287f4d89b1418e14203c6"
+  },
+  "source_digest": "704bb91a849743d108b36310f80de44bef6e1dc23c3287f4d89b1418e14203c6",
+  "sources": {
+    "README.md": {
+      "sha256": "704bb91a849743d108b36310f80de44bef6e1dc23c3287f4d89b1418e14203c6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Every convexity index at least two occurs at every partition total above a threshold. -/\ndef wishpool_target_prop : Prop :=\n    ∀ k : ℕ, 2 ≤ k → ∃ N : ℕ, ∀ n : ℕ, N < n →\n      ∃ x : Fin n → ℕ,\n        (∑ s, (s.val + 1) * x s) = n ∧\n        (∃ (y : Fin k → Fin n → ℕ) (weights : Fin k → ℝ),\n          Function.Injective y ∧ (∀ j, y j ≠ x) ∧\n          (∀ j, (∑ s, (s.val + 1) * y j s) = n) ∧\n          (∀ j, 0 < weights j) ∧ (∑ j, weights j) = 1 ∧\n          (∀ s, (x s : ℝ) = ∑ j, weights j * (y j s : ℝ))) ∧\n        ∀ (r : ℕ) (y : Fin r → Fin n → ℕ) (weights : Fin r → ℝ),\n          Function.Injective y → (∀ j, y j ≠ x) →\n          (∀ j, (∑ s, (s.val + 1) * y j s) = n) →\n          (∀ j, 0 < weights j) → (∑ j, weights j) = 1 →\n          (∀ s, (x s : ℝ) = ∑ j, weights j * (y j s : ℝ)) → k ≤ r\n",
+    "state": "preparing",
+    "target_digest": "36ca8a23b671aafa3e4148fb7ba7b260f862aafb7dbafc27d890b61508786e24"
+  },
+  "target_id": "proposition"
+}
