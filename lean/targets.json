@@ -24,6 +24,30 @@
           "value": "凸性指标衡量最短凸组合表示需要多少个其他划分。若猜想成立，则给定任意有限个指标，每个充分大的整数的划分中都会同时出现这些指标。"
         }
       },
+      "review": {
+        "boundary_cases": "The index range includes two, and the totals begin at N + 1. An empty family has weight sum zero and a one-term normalized family cannot represent x by another partition.",
+        "correspondence": {
+          "conclusion": "For every required total, a partition admits a convex representation using k distinct other partitions, and every eligible representation of that partition uses at least k terms.",
+          "correspondence": "The slot s of Fin n has size s.val + 1, with natural multiplicities. An attaining family indexed by Fin k and the comparison with all families indexed by Fin r encode the minimum exactly.",
+          "definitions": "The multiplicity vector has nonnegative integer coordinates for part sizes 1 through n and weighted total n. The convexity index minimizes the number of other partitions in a convex representation.",
+          "hypotheses": "For every index k ≥ 2 there is a natural threshold N. At each natural total n > N all terms must be partitions of n and the weights must be positive reals of sum one.",
+          "reviewer": "site-review-EyMaffFwOCWPAq8oJYUz31bYwNTpRWeXqhm_v6a2148",
+          "scope": "The target covers the first sentence of the earlier Conjecture 1. The second sentence asks about fixed-total class sizes. Section 4 separately asks for the least total realizing an index.",
+          "source_statement": "Shlyk conjectures in arXiv:2611.24835v1 §§1.2 and 3.1 that for any index at least two the class is nonempty at sufficiently large totals. The recorded first sentence of his earlier Conjecture 1 gives the strict threshold n > n₀(ξ)."
+        },
+        "dependencies": "The frozen target imports Mathlib and states the partition and convex representation conditions explicitly. The pinned TrureTuring declaration is a dependency of Solution.lean.",
+        "domains": "Indices, totals, thresholds, multiplicities and competing cardinalities are natural numbers. Each required total is positive. Convex coefficients and coordinate equations are real.",
+        "evidence": {
+          "audit_sha256": "accd6c7d7ef95b4430cced536ce024cb3e5e4e1d40c618dcbc6820dc55de290a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fa17dae10c35f239c5ed74575e9234cd70c68e4b4c7a8465077286ff5d388ff6"
+        },
+        "nonvacuity": "Every threshold leaves infinitely many totals to cover. Each total requires a partition witness and explicit positive normalized weights on k other partitions, with a lower bound for every admissible representation of the witness.",
+        "preparer": "site-publication-76ab724c2a8f94462fab71de01aef2e10d114a6c",
+        "reviewer": "site-review-EyMaffFwOCWPAq8oJYUz31bYwNTpRWeXqhm_v6a2148",
+        "source_sha256": "704bb91a849743d108b36310f80de44bef6e1dc23c3287f4d89b1418e14203c6",
+        "target_digest": "36ca8a23b671aafa3e4148fb7ba7b260f862aafb7dbafc27d890b61508786e24"
+      },
       "source": {
         "authors": [
           "Vladimir A. Shlyk"
@@ -34,7 +58,7 @@
         "revision": "76ab724c2a8f94462fab71de01aef2e10d114a6c",
         "sha256": "704bb91a849743d108b36310f80de44bef6e1dc23c3287f4d89b1418e14203c6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "36ca8a23b671aafa3e4148fb7ba7b260f862aafb7dbafc27d890b61508786e24"
     }
   }
