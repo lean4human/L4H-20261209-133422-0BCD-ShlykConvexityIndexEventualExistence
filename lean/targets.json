@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-133422-0BCD-ShlykConvexityIndexEventualExistence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer \\(n\\), write a partition of \\(n\\) as a multiplicity vector \\(x=(x_1,\\ldots,x_n)\\in\\mathbb{Z}_{\\ge 0}^{\\,n}\\) satisfying \\(\\sum_{s=1}^n s x_s=n\\). The partition polytope is the convex hull of these vectors. The convexity index of a nonvertex partition \\(x\\) is the minimum number of other partitions of \\(n\\) whose convex combination equals \\(x\\).\n\nProve that for every integer \\(k\\ge 2\\) there is a nonnegative integer \\(N\\) such that, for every integer \\(n>N\\), some partition of \\(n\\) has convexity index exactly \\(k\\).",
+          "title": "Shlyk’s conjecture on the eventual occurrence of every convexity index of integer partitions",
+          "value": "The convexity index measures how many other partitions are needed in a shortest convex representation. Eventual occurrence means that any finite family of indices occurs simultaneously among the partitions of each sufficiently large total."
+        },
+        "zh": {
+          "statement": "设 \\(n\\) 为正整数。将 \\(n\\) 的一个划分写成重数向量 \\(x=(x_1,\\ldots,x_n)\\in\\mathbb{Z}_{\\ge 0}^{\\,n}\\)，满足 \\(\\sum_{s=1}^n s x_s=n\\)。划分多面体是这些向量的凸包。对于一个非顶点划分 \\(x\\)，它的凸性指标是在所有将它表示成 \\(n\\) 的其他划分的凸组合的方式中，所用划分个数的最小值。\n\n证明对每个整数 \\(k\\ge 2\\)，都存在非负整数 \\(N\\)，使得对每个整数 \\(n>N\\)，\\(n\\) 都有一个凸性指标恰为 \\(k\\) 的划分。",
+          "title": "Shlyk 关于整数划分的每个凸性指标最终均出现的猜想",
+          "value": "凸性指标衡量最短凸组合表示需要多少个其他划分。若猜想成立，则给定任意有限个指标，每个充分大的整数的划分中都会同时出现这些指标。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Vladimir A. Shlyk"
+        ],
+        "locator": "arXiv:2611.24835v1, §1.2 (printed p. 2) and §3.1 (printed pp. 8–9, with equation (12) defining the representations). The assertion is the first sentence of Conjecture 1 in arXiv:1805.07989v2, §2 (PDF p. 4).",
+        "path": "README.md",
+        "prior_credit": "Shlyk reports 38 partitions of convexity index five at particular totals in §3.2 of the 2026 preprint. The TrureTuring contributors prove the full eventual existence statement in D5.S3.Combinatorics.Partitions.ShlykConvexityIndex.shlyk_eventual_convexity_index.",
+        "revision": "76ab724c2a8f94462fab71de01aef2e10d114a6c",
+        "sha256": "704bb91a849743d108b36310f80de44bef6e1dc23c3287f4d89b1418e14203c6"
+      },
+      "state": "preparing",
+      "target_digest": "36ca8a23b671aafa3e4148fb7ba7b260f862aafb7dbafc27d890b61508786e24"
+    }
+  }
 }
